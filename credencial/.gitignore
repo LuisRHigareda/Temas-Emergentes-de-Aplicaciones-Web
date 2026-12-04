@@ -1,0 +1,32 @@
+# Archivos de compilacion
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/android
+/ios
+
+# Dependencias
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# Datos locales y privados
+.env
+.env.*
+!.env.ejemplo
+
+# Angular / IDE
+/.angular/cache
+/.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+
+# Varios
+/coverage
+.DS_Store
+Thumbs.db

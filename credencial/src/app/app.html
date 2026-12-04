@@ -1,0 +1,77 @@
+<ion-app>
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Mi credencial</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <main class="contenido">
+      <div class="encabezado">
+        <span class="etiqueta">GIMNASIO TITANES</span>
+        <h1>Credencial de socio</h1>
+        <p>Tu identificación del gimnasio, siempre contigo.</p>
+      </div>
+
+      @if (aviso(); as mensaje) {
+        <ion-note color="danger" class="aviso">{{ mensaje }}</ion-note>
+      }
+
+      @if (almacen.credencial(); as credencial) {
+        <ion-card class="tarjeta-socio">
+          <ion-card-content>
+            <p class="tarjeta-marca">GIMNASIO TITANES</p>
+            <ion-avatar class="foto-socio">
+              <img [src]="credencial.foto ?? 'avatar.svg'" alt="Fotografía del socio" />
+            </ion-avatar>
+            <h2>{{ credencial.nombre }}</h2>
+            <p class="nivel">Membresía {{ credencial.membresia }}</p>
+            <p class="tarjeta-pie">CREDENCIAL DIGITAL</p>
+          </ion-card-content>
+        </ion-card>
+        <p class="ayuda">La credencial está guardada en este dispositivo.</p>
+        <ion-button expand="block" fill="outline" color="danger" (click)="borrar()">
+          Borrar credencial
+        </ion-button>
+      } @else {
+        <section class="formulario">
+          <div class="area-foto">
+            <ion-avatar class="foto-formulario">
+              <img [src]="foto() ?? 'avatar.svg'" alt="Vista previa de la fotografía" />
+            </ion-avatar>
+            <ion-button (click)="tomarFoto()">Tomar foto</ion-button>
+            <p class="ayuda">Puedes utilizar la cámara del teléfono o la webcam de tu computadora.</p>
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+            <ion-list lines="none">
+              <ion-item>
+                <ion-input
+                  label="Nombre completo"
+                  labelPlacement="stacked"
+                  placeholder="Escribe tu nombre"
+                  formControlName="nombre"
+                  autocomplete="name"
+                />
+              </ion-item>
+              @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+                <ion-note color="danger" class="error-nombre">
+                  El nombre debe tener al menos 3 caracteres.
+                </ion-note>
+              }
+
+              <ion-item>
+                <ion-select label="Membresía" labelPlacement="stacked" formControlName="membresia" interface="popover">
+                  <ion-select-option value="basica">Básica</ion-select-option>
+                  <ion-select-option value="plus">Plus</ion-select-option>
+                  <ion-select-option value="premium">Premium</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-list>
+            <ion-button type="submit" expand="block" class="boton-guardar">Guardar credencial</ion-button>
+          </form>
+        </section>
+      }
+    </main>
+  </ion-content>
+</ion-app>
